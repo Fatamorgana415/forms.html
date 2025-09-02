@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Реєстрація</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      text-align: center;
+    }
+    .form-box {
+      background: white;
+      width: 300px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 2px 2px 5px gray;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .form-group {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 3px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 5px;
+      border: 1px solid gray;
+      border-radius: 3px;
+    }
+    input:hover,
+    select:hover {
+      border-color: blue;
+    }
+    .error {
+      color: red;
+      font-size: 12px;
+      display: none;
+    }
+    .radio-group, .checkbox-group {
+      margin-top: 5px;
+    }
+    input[type="submit"] {
+      width: 100%;
+      padding: 8px;
+      background: green;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background: darkgreen;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Реєстрація</h2>
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="name">Ім’я</label>
+        <input type="text" id="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Електронна пошта</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm">Підтвердження пароля</label>
+        <input type="password" id="confirm" required>
+        <div id="error" class="error">Паролі не співпадають</div>
+      </div>
+
+      <div class="form-group">
+        <label>Стать:</label>
+        <div class="radio-group">
+          <input type="radio" name="gender" id="male" value="male"> <label for="male">Чоловіча</label>
+          <input type="radio" name="gender" id="female" value="female"> <label for="female">Жіноча</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="country">Країна</label>
+        <select id="country">
+          <option>Україна</option>
+          <option>Польща</option>
+          <option>Німеччина</option>
+          <option>Італія</option>
+        </select>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">Погоджуюсь з умовами</label>
+      </div>
+
+      <input type="submit" value="Зареєструватися">
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const pass = document.getElementById("password");
+    const conf = document.getElementById("confirm");
+    const error = document.getElementById("error");
+
+    form.addEventListener("submit", function(e) {
+      if (pass.value !== conf.value) {
+        error.style.display = "block";
+        e.preventDefault();
+      } else {
+        error.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
